@@ -1,0 +1,140 @@
+/* ---------------- Tailwind Directives ---------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------- Root Variables for Light & Dark Theme ---------------- */
+:root {
+  --primary-color: #3b82f6; /* blue */
+  --secondary-color: #6366f1; /* indigo */
+  --background-color: #f9fafb; /* light background */
+  --text-color: #1f2937; /* dark text */
+}
+
+.dark {
+  --primary-color: #60a5fa;
+  --secondary-color: #818cf8;
+  --background-color: #1f2937;
+  --text-color: #f9fafb;
+}
+
+/* ---------------- Body Styling ---------------- */
+body {
+  @apply bg-[color:var(--background-color)] text-[color:var(--text-color)] transition-colors duration-500;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-10px) rotate(-1deg); }
+}
+.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 1s ease-out forwards; }
+
+@keyframes gradient-text {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-text-gradient {
+  background-size: 200% auto;
+  animation: gradient-text 4s linear infinite;
+}
+
+/* ---------------- Profile Card ---------------- */
+.profile-card {
+  @apply relative z-10 bg-gray-900/70 backdrop-blur-md rounded-3xl shadow-2xl p-10 flex flex-col items-center text-center max-w-md;
+}
+
+/* ---------------- Profile Image ---------------- */
+.profile-card img {
+  @apply w-44 h-44 rounded-full border-4 border-[color:var(--primary-color)] shadow-lg mb-6 transition-transform duration-500;
+}
+.profile-card img:hover {
+  @apply scale-105;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-primary {
+  @apply px-6 py-2 rounded-full bg-[color:var(--primary-color)] text-white font-semibold shadow-lg transition-all duration-300 hover:bg-blue-600;
+}
+.btn-secondary {
+  @apply px-6 py-2 rounded-full border border-[color:var(--primary-color)] text-[color:var(--primary-color)] font-semibold shadow-lg transition-all duration-300 hover:bg-[color:var(--primary-color)] hover:text-white;
+}
+
+/* ---------------- Social Icons ---------------- */
+.social-icon {
+  @apply text-white text-3xl transition-colors duration-300;
+}
+.social-icon:hover {
+  color: var(--primary-color);
+}
+
+/* ---------------- Floating Gradient Circles ---------------- */
+.floating-circle {
+  @apply absolute rounded-full opacity-40 animate-pulse blur-3xl;
+}
+
+/* Example size modifiers */
+.floating-circle-small { width: 12rem; height: 12rem; }
+.floating-circle-medium { width: 24rem; height: 24rem; }
+.floating-circle-large { width: 36rem; height: 36rem; }
+
+/* ---------------- Text Gradients ---------------- */
+.text-gradient {
+  background: linear-gradient(90deg, #60a5fa, #818cf8, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------------- Navigation Links ---------------- */
+.nav-link {
+  @apply relative text-lg font-medium transition-colors duration-300;
+}
+.nav-link::after {
+  content: '';
+  @apply absolute left-0 bottom-0 h-1 bg-[color:var(--primary-color)] w-0 transition-all duration-300;
+}
+.nav-link:hover::after {
+  @apply w-full;
+}
+
+/* ---------------- Code Blocks (Prism.js) ---------------- */
+pre[class*="language-"] {
+  @apply bg-gray-900 text-gray-100 p-6 rounded-lg overflow-auto text-sm;
+}
+.token.comment { color: #8b9cb3 !important; font-style: italic; }
+.token.string { color: #a5d6ff !important; }
+.token.keyword { color: #ff79c6 !important; }
+.token.function { color: #66e7ff !important; }
+
+/* ---------------- Footer ---------------- */
+footer {
+  @apply py-6 bg-gray-900 text-gray-200 text-center shadow-inner;
+}
+footer a {
+  @apply underline text-[color:var(--primary-color)] hover:text-[color:var(--secondary-color)];
+}
+
+/* ---------------- Cards ---------------- */
+.card {
+  @apply bg-gray-800/70 backdrop-blur-md p-6 rounded-xl shadow-lg transition-transform duration-500 hover:scale-105;
+}
+
+/* ---------------- Responsive Helpers ---------------- */
+@media (max-width: 768px) {
+  .profile-card { @apply p-6 max-w-sm; }
+  .btn-primary, .btn-secondary { @apply px-4 py-2 text-sm; }
+}
+
